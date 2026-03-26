@@ -1,0 +1,20 @@
+﻿@model Album
+
+<div class="container mt-4">
+    <h2>Delete Album</h2>
+
+    <p>Are you sure?</p>
+    <h4>@Model.Title</h4>
+
+    <form method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">
+            Delete
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Cancel
+        </a>
+    </form>
+</div>

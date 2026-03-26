@@ -1,0 +1,39 @@
+﻿@model Photo
+
+<h2>Add Photo</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label>Title</label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Image URL</label>
+        <input asp-for="ImageUrl" class="form-control" />
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Album</label>
+        <select asp-for="AlbumId" class="form-control">
+
+            <option value="">-- Select Album --</option>
+
+            @foreach (var album in ViewBag.Albums)
+            {
+                <option value="@album.Id">@album.Title</option>
+            }
+
+        </select>
+    </div>
+
+    <button class="btn btn-success">Save</button>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

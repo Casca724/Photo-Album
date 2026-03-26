@@ -1,0 +1,37 @@
+﻿@model Photo_Album.Models.PhotoViewModel
+
+<h2>Photos</h2>
+
+<form method="get">
+
+    <select name="albumId" class="form-control mb-2">
+        <option value="">All Albums</option>
+
+        @foreach (var album in Model.Albums)
+        {
+            <option value="@album.Id">@album.Title</option>
+        }
+
+    </select>
+
+    <button class="btn btn-primary">Filter</button>
+</form>
+
+<a asp-action="Create" class="btn btn-success mb-3">+ Add Photo</a>
+
+@foreach (var photo in Model.Photos)
+{
+    <div class="card p-2 mb-3" style="width:220px;">
+
+       
+        <img src="@photo.ImageUrl"
+             style="width:200px; height:150px; object-fit:cover; border-radius:10px;"
+             onerror="this.src='https://via.placeholder.com/200';" />
+
+        <p>@photo.Title</p>
+        <p>@photo.Album?.Title</p>
+
+        <a asp-action="Delete" asp-route-id="@photo.Id"
+           class="btn btn-danger btn-sm">Delete</a>
+    </div>
+}

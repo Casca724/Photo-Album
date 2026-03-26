@@ -1,0 +1,21 @@
+﻿@model List<Album>
+
+<h2>Albums</h2>
+
+<form method="get">
+    <input name="search" class="form-control mb-2" placeholder="Search album..." />
+    <button class="btn btn-primary">Search</button>
+</form>
+
+<a asp-action="Create" class="btn btn-success mb-3">+ Add Album</a>
+
+@foreach (var album in Model)
+{
+    <div class="card p-2 mb-2">
+        <h5>@album.Title</h5>
+        <p>@album.Description</p>
+
+        <a asp-action="Delete" asp-route-id="@album.Id"
+           class="btn btn-danger btn-sm">Delete</a>
+    </div>
+}
